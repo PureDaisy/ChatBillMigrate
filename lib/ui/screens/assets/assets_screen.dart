@@ -198,9 +198,9 @@ class _AssetsScreenState extends ConsumerState<AssetsScreen> {
       backgroundColor: Colors.transparent,
       builder: (ctx) => Container(
         padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         ),
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -268,8 +268,7 @@ class _AssetsScreenState extends ConsumerState<AssetsScreen> {
                       createdAt: existingAsset?.createdAt ?? DateTime.now().millisecondsSinceEpoch,
                     );
                     if (isEditing) {
-                      // sqflite asset dao uses update
-                      await repo.insertAsset(asset);
+                      await repo.updateAsset(asset);
                     } else {
                       await repo.insertAsset(asset);
                     }

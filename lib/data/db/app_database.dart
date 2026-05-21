@@ -28,7 +28,7 @@ class AppDatabase {
             id TEXT PRIMARY KEY,
             amount REAL NOT NULL,
             description TEXT NOT NULL,
-            categoryId TEXT NOT NULL,
+            category_id TEXT NOT NULL,
             type TEXT NOT NULL,
             timestamp INTEGER NOT NULL
           )
@@ -40,12 +40,12 @@ class AppDatabase {
             name TEXT NOT NULL,
             amount REAL NOT NULL,
             note TEXT NOT NULL DEFAULT '',
-            createdAt INTEGER NOT NULL
+            created_at INTEGER NOT NULL
           )
         ''');
 
         await db.execute('CREATE INDEX idx_bills_timestamp ON bills(timestamp)');
-        await db.execute('CREATE INDEX idx_assets_createdAt ON assets(createdAt)');
+        await db.execute('CREATE INDEX idx_assets_created_at ON assets(created_at)');
       },
     );
   }
@@ -150,12 +150,12 @@ class AssetDao {
   AssetDao(this._db);
 
   Future<List<Asset>> getAllAssets() async {
-    final maps = await _db.query('assets', orderBy: 'createdAt DESC');
+    final maps = await _db.query('assets', orderBy: 'created_at DESC');
     return maps.map((m) => Asset.fromMap(m)).toList();
   }
 
   Stream<List<Asset>> watchAllAssets() {
-    return _db.query('assets', orderBy: 'createdAt DESC').asStream().map(
+    return _db.query('assets', orderBy: 'created_at DESC').asStream().map(
           (maps) => maps.map((m) => Asset.fromMap(m)).toList(),
         );
   }

@@ -42,10 +42,12 @@ class ChatBillApp extends StatelessWidget {
       theme: AppTheme.lightTheme(),
       darkTheme: AppTheme.darkTheme(),
       themeMode: ThemeMode.system,
-      home: AppNavigationShell(
+      home: const AppNavigationShell(
         showFirstTimeHint: true,
-        onFirstTimeHintDismissed: () {},
+        onFirstTimeHintDismissed: _noOp,
       ),
     );
   }
+
+  static void _noOp() {}
 }

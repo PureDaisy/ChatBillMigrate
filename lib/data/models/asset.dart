@@ -19,7 +19,7 @@ class Asset {
       'name': name,
       'amount': amount,
       'note': note,
-      'createdAt': createdAt,
+      'created_at': createdAt,
     };
   }
 
@@ -28,8 +28,8 @@ class Asset {
       id: map['id'] as String,
       name: map['name'] as String,
       amount: (map['amount'] as num).toDouble(),
-      note: map['note'] as String? ?? '',
-      createdAt: map['createdAt'] as int,
+      note: (map['note'] as String?) ?? '',
+      createdAt: (map['created_at'] ?? map['createdAt'] ?? 0) as int,
     );
   }
 

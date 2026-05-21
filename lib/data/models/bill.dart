@@ -22,7 +22,7 @@ class Bill {
       'id': id,
       'amount': amount,
       'description': description,
-      'categoryId': categoryId,
+      'category_id': categoryId,
       'type': type.dbValue,
       'timestamp': timestamp,
     };
@@ -33,7 +33,7 @@ class Bill {
       id: map['id'] as String,
       amount: (map['amount'] as num).toDouble(),
       description: map['description'] as String,
-      categoryId: map['categoryId'] as String,
+      categoryId: (map['category_id'] ?? map['categoryId'] ?? 'other') as String,
       type: BillType.fromString(map['type'] as String),
       timestamp: map['timestamp'] as int,
     );

@@ -22,11 +22,11 @@ class AppNavigationShell extends StatefulWidget {
 class _AppNavigationShellState extends State<AppNavigationShell> {
   int _currentIndex = 0;
 
-  final _screens = const [
-    RecordsScreen(),
-    StatsScreen(),
-    AssetsScreen(),
-    MeScreen(),
+  final _screens = [
+    const RecordsScreen(),
+    const StatsScreen(),
+    const AssetsScreen(),
+    const MeScreen(),
   ];
 
   @override
