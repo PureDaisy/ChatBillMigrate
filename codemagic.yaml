@@ -1,0 +1,47 @@
+workflows:
+  android-workflow:
+    name: Android Debug Build
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      android: []
+
+    cache:
+      cache_paths:
+        - $HOME/.gradle/caches
+        - $HOME/.gradle/wrapper
+        - .dart_tool
+
+    scripts:
+      - name: Get Flutter dependencies
+        script: |
+          flutter pub get
+      - name: Build debug APK
+        script: |
+          flutter build apk --debug
+    artifacts:
+      - build/app/outputs/flutter-apk/app-debug.apk
+    publishing:
+      email:
+        recipients:
+          - codemagic@example.com
+        notify:
+          success: true
+          failure: true
+
+  android-release-workflow:
+    name: Android Release Build
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      android: []
+
+    scripts:
+      - name: Get Flutter dependencies
+        script: |
+          flutter pub get
+      - name: Build release APK
+        script: |
+          flutter build apk --release
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
