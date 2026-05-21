@@ -2,18 +2,18 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:sqflite/sqflite.dart';
 import '../../../data/models/bill.dart';
 import '../../../data/models/bill_type.dart';
 import '../../../data/models/category.dart';
 import '../../../data/models/parsed_bill_result.dart';
 import '../../../data/repository/bill_repository.dart';
 import '../../../services/server_api_service.dart';
-import '../../../db/app_database.dart';
+import '../../../data/db/app_database.dart';
 import '../../theme/color.dart';
 
-final databaseProvider = FutureProvider<AppDatabase>((ref) async {
-  final db = await AppDatabase.instance;
-  return db;
+final databaseProvider = FutureProvider<Database>((ref) async {
+  return await AppDatabase.instance;
 });
 
 final billRepositoryProvider = FutureProvider<BillRepository>((ref) async {

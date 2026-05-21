@@ -161,18 +161,7 @@ class _VoiceRecordingDialogState extends ConsumerState<VoiceRecordingDialog>
     if (!mounted) return;
     setState(() => _state = VoiceDialogState.processing);
 
-    final wavBase64 = _recordingService.pcmToWavBase64(audioData);
-    if (wavBase64 == null) {
-      setState(() {
-        _state = VoiceDialogState.error;
-        _errorMessage = '音频处理失败';
-      });
-      return;
-    }
-
-    final wavBytes = Uint8List.fromList(
-      _recordingService.pcmToWav(audioData),
-    );
+    final wavBytes = _recordingService.pcmToWav(audioData);
 
     _asrResult = await _asrService.recognize(wavBytes);
 
@@ -228,7 +217,7 @@ class _VoiceRecordingDialogState extends ConsumerState<VoiceRecordingDialog>
         Navigator.of(context).pop();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('已记录：${Category.findById(categoryId)?.name ?? '其他'} ¥${amount.toStringAsFixed(2)}'),
+            content: Text('已记录：${Category.findById(categoryId)?.name ?? '其他'} ${amount.toStringAsFixed(2)}'),
             backgroundColor: AppColors.primaryLight,
           ),
         );
@@ -392,7 +381,7 @@ class _VoiceRecordingDialogState extends ConsumerState<VoiceRecordingDialog>
                   Text(cat?.emoji ?? '', style: const TextStyle(fontSize: 32)),
                   const SizedBox(width: 12),
                   Text(
-                    '${isExpense ? '支出' : '收入'} ¥${_asrResult!.billAmount!.toStringAsFixed(2)}',
+                    '${isExpense ? '支出' : '收入'} ${_asrResult!.billAmount!.toStringAsFixed(2)}',
                     style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
@@ -440,13 +429,7 @@ class _VoiceRecordingDialogState extends ConsumerState<VoiceRecordingDialog>
           onLongPressStart: (_) => _startRecording(),
           onLongPressEnd: (_) => _cancelRecording(),
           child: FilledButton.icon(
-            onPressed: () {
-              showDialog(
-                context: context,
-                barrierDismissible: false,
-                builder: (_) => _VoiceRecordingDialog(),
-              );
-            },
+            onPressed: _startRecording,
             icon: const Icon(Icons.mic),
             label: const Text('按住说话'),
           ),

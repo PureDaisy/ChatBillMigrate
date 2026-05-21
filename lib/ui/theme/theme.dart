@@ -19,10 +19,10 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 1,
       ),
-      cardTheme: CardTheme(
+      cardTheme: const CardThemeData(
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.all(Radius.circular(16)),
         ),
         color: AppColors.surfaceLight,
       ),
@@ -46,9 +46,9 @@ class AppTheme {
         fillColor: Colors.grey.shade100,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       ),
-      dialogTheme: DialogTheme(
+      dialogTheme: const DialogThemeData(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.all(Radius.circular(20)),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
@@ -77,10 +77,10 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 1,
       ),
-      cardTheme: CardTheme(
+      cardTheme: const CardThemeData(
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.all(Radius.circular(16)),
         ),
         color: AppColors.surfaceDark,
       ),
@@ -104,9 +104,9 @@ class AppTheme {
         fillColor: Colors.grey.shade900,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       ),
-      dialogTheme: DialogTheme(
+      dialogTheme: const DialogThemeData(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.all(Radius.circular(20)),
         ),
       ),
       snackBarTheme: SnackBarThemeData(

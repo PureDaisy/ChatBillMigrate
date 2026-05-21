@@ -9,7 +9,7 @@ class AppNavigationShell extends StatefulWidget {
   final bool showFirstTimeHint;
   final VoidCallback onFirstTimeHintDismissed;
 
-  const AppNavigationShell({
+  AppNavigationShell({
     super.key,
     required this.showFirstTimeHint,
     required this.onFirstTimeHintDismissed,

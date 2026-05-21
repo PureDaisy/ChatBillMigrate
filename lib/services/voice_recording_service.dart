@@ -110,14 +110,14 @@ class VoiceRecordingService {
 
   String? pcmToWavBase64(Uint8List pcmData) {
     try {
-      final wavData = _pcmToWav(pcmData);
+      final wavData = pcmToWav(pcmData);
       return base64Encode(wavData);
     } catch (e) {
       return null;
     }
   }
 
-  Uint8List _pcmToWav(Uint8List pcmData) {
+  Uint8List pcmToWav(Uint8List pcmData) {
     final byteRate = sampleRate * channelCount * (sampleBits ~/ 8);
     final dataSize = pcmData.length;
     final fileSize = 44 + dataSize;

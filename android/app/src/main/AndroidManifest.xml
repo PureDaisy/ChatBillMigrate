@@ -42,11 +42,7 @@
             <category android:name="android.intent.category.BROWSABLE"/>
             <data android:scheme="https"/>
         </intent>
-        <intent>
-            <package android:name="com.google.android.gms"/>
-        </intent>
-        <intent>
-            <package android:name="com.google.firebase"/>
-        </intent>
+        <package android:name="com.google.android.gms"/>
+        <package android:name="com.google.firebase"/>
     </queries>
 </manifest>

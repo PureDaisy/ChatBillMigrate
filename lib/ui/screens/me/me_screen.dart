@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../services/auth_service.dart';
 import '../../../services/subscription_service.dart';
+import '../../../data/models/subscription_status.dart';
 import '../../theme/color.dart';
 import '../records/records_screen.dart';
 
